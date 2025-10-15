@@ -1,0 +1,16 @@
+# Virtual environment & Pipenv
+venv/
+.env
+Pipfile.lock
+
+# Django
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

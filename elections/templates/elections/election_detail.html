@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {% block title %}Election Detail - Online
+Voting{%endblock %} {% block content %}
+<div class="container">
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h2 class="card-title">{{ election.title }}</h2>
+      <p class="card-text text-muted">{{ election.description }}</p>
+
+      {% if user_voted %}
+      <div class="alert alert-success">✅ You have already voted.</div>
+      {% else %}
+      <a href="{% url 'vote' election.id %}" class="btn btn-success"
+        >🗳 Vote Now</a
+      >
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Candidates</h3>
+      <ul class="list-group">
+        {% for c in candidates %}
+        <li class="list-group-item">{{ c.name }}</li>
+        {% empty %}
+        <li class="list-group-item text-muted">No candidates yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a
+      href="{% url 'election_results' election.id %}"
+      class="btn btn-outline-primary"
+    >
+      📊 View Results
+    </a>
+
+    {% if perms.elections.add_election %}
+    <a
+      href="{% url 'add_candidate' election.id %}"
+      class="btn btn-outline-secondary"
+    >
+      ➕ Add Candidate
+    </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

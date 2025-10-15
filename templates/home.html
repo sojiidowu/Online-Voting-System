@@ -1,0 +1,25 @@
+{% extends 'base.html' %} {% block title %}Home - Online Voting{% endblock %}
+{%block content %}
+<div class="text-center">
+  <h2 class="mb-4">🏛 Welcome to the Online Voting System</h2>
+
+  {% if user.is_authenticated %}
+  <div class="card shadow-sm p-4">
+    <h4 class="mb-3">Hello, {{ user.username }}!</h4>
+
+    {% if perms.elections.add_election %}
+    <p class="text-success">🛠 You can manage elections.</p>
+    <a href="{% url 'create_election' %}" class="btn btn-primary mb-2">
+      ➕ Create Election
+    </a>
+    {% else %}
+    <p class="text-info">🗳 You are a voter.</p>
+    {% endif %}
+
+    <a href="{% url 'election_list' %}" class="btn btn-primary btn-lg mt-3">
+      View Elections
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

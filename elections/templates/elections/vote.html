@@ -1,0 +1,19 @@
+{% extends 'base.html' %} {% block title %}Vote - Online Voting{% endblock %}
+{%block content %}
+<div class="container">
+  <h2 class="mb-4 text-primary">🗳 Vote in {{ election.title }}</h2>
+
+  <form method="POST" class="card shadow p-4">
+    {% csrf_token %}
+
+    <div class="mb-3">{{ form.as_p }}</div>
+
+    <button type="submit" class="btn btn-success">✅ Submit Vote</button>
+    <a
+      href="{% url 'election_detail' election.id %}"
+      class="btn btn-outline-secondary"
+      >🔙 Back</a
+    >
+  </form>
+</div>
+{% endblock %}

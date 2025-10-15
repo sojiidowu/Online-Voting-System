@@ -1,0 +1,31 @@
+{% extends 'base.html' %} {% block title %}Elections - Online Voting{%endblock%}
+{% block content %}
+<div class="container">
+  <h1 class="mb-4 text-primary">🗳 Available Elections</h1>
+
+  <div class="row">
+    {% for election in elections %}
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ election.title }}</h5>
+          <p class="card-text">{{ election.description }}</p>
+          <a
+            href="{% url 'election_detail' election.id %}"
+            class="btn btn-sm btn-primary"
+            >View Details</a
+          >
+          <a
+            href="{% url 'election_results' election.id %}"
+            class="btn btn-sm btn-outline-secondary"
+            >View Results</a
+          >
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No elections available at the moment.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %} {% block title %}Results - Online Voting{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="mb-4 text-success">🗳 Results for {{ election.title }}</h1>
+
+  {% if total_votes > 0 %}
+  <div class="table-responsive">
+    <table
+      class="table table-striped table-hover table-bordered align-middle shadow-sm"
+    >
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Candidate</th>
+          <th scope="col">Votes</th>
+          <th scope="col">Percentage</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for candidate in results %}
+        <tr>
+          <td>{{ candidate.name }}</td>
+          <td>{{ candidate.vote_count }}</td>
+          <td>{{ candidate.percentage|floatformat:2 }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="fw-bold">📊 Total Votes: {{ total_votes }}</p>
+  {% else %}
+  <div class="alert alert-warning">⚠️ No votes have been cast yet.</div>
+  {% endif %}
+
+  <a
+    href="{% url 'election_detail' election.id %}"
+    class="btn btn-outline-primary mt-3"
+  >
+    🔙 Back to {{ election.title }} details
+  </a>
+</div>
+{% endblock %}
