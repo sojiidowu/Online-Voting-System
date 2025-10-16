@@ -83,8 +83,10 @@ WSGI_APPLICATION = 'online_voting.wsgi.application'
 if os.environ.get('RENDER'):
     DATABASES = {
         'default': dj_database_url.config(
-            default=os.environ.get('DATABASE_URL'),
+            default=os.environ.get(
+                'postgresql://online_voting_db_1uo4_user:yyM8GVETmuoiOjtTQ3b8Bj1VvJZ5yNYI@dpg-d3obucc9c44c73cruqc0-a/online_voting_db_1uo4'),
             conn_max_age=600,
+            ssl_require=True
         )
     }
 else:
